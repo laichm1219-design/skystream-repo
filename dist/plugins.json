@@ -52,5 +52,23 @@
       "TvSeries"
     ],
     "url": "https://raw.githubusercontent.com/laichm1219-design/skystream-repo/main/dist/com.laichm1219design.skystreamrepo.githubcom.sky"
+  },
+  {
+    "packageName": "com.laichm1219design.skystreamrepo.rawgithubusercontentcom",
+    "name": "Raw",
+    "version": 1,
+    "baseUrl": "https://raw.githubusercontent.com",
+    "description": "Raw (raw.githubusercontent.com)",
+    "authors": [
+      "laichm1219-design"
+    ],
+    "languages": [
+      "en"
+    ],
+    "categories": [
+      "Movie",
+      "TvSeries"
+    ],
+    "url": "https://raw.githubusercontent.com/laichm1219-design/skystream-repo/main/dist/com.laichm1219design.skystreamrepo.rawgithubusercontentcom.sky"
   }
 ]
