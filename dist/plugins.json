@@ -16,5 +16,23 @@
       "TvSeries"
     ],
     "url": "https://raw.githubusercontent.com/laichm1219-design/skystream-repo/main/dist/com.laichm1219design.skystreamrepo.cinejoypk.sky"
+  },
+  {
+    "packageName": "com.laichm1219design.skystreamrepo.flicx",
+    "name": "Fli",
+    "version": 1,
+    "baseUrl": "https://fli.cx",
+    "description": "Fli (fli.cx)",
+    "authors": [
+      "laichm1219-design"
+    ],
+    "languages": [
+      "en"
+    ],
+    "categories": [
+      "Movie",
+      "TvSeries"
+    ],
+    "url": "https://raw.githubusercontent.com/laichm1219-design/skystream-repo/main/dist/com.laichm1219design.skystreamrepo.flicx.sky"
   }
 ]
