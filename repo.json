@@ -1,0 +1,9 @@
+{
+  "name": "skystream-repo",
+  "packageName": "com.laichm1219design.skystreamrepo",
+  "description": "SkyStream plugins repository",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/laichm1219-design/skystream-repo/main/dist/plugins.json"
+  ]
+}
