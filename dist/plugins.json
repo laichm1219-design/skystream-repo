@@ -34,5 +34,23 @@
       "TvSeries"
     ],
     "url": "https://raw.githubusercontent.com/laichm1219-design/skystream-repo/main/dist/com.laichm1219design.skystreamrepo.flicx.sky"
+  },
+  {
+    "packageName": "com.laichm1219design.skystreamrepo.githubcom",
+    "name": "Github",
+    "version": 1,
+    "baseUrl": "https://github.com",
+    "description": "Github (github.com)",
+    "authors": [
+      "laichm1219-design"
+    ],
+    "languages": [
+      "en"
+    ],
+    "categories": [
+      "Movie",
+      "TvSeries"
+    ],
+    "url": "https://raw.githubusercontent.com/laichm1219-design/skystream-repo/main/dist/com.laichm1219design.skystreamrepo.githubcom.sky"
   }
 ]
