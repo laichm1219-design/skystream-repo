@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { padding: 16px; margin: 0; font: 13px -apple-system, BlinkMacSystemFont, sans-serif; }
+    label { display: block; margin-bottom: 12px; }
+    input { width: 100%; margin-top: 2px; }
+    small { color: rgba(0, 0, 0, 0.5); }
+    @media (prefers-color-scheme: dark) { body { color: #ddd; } small { color: rgba(255, 255, 255, 0.5); } }
+  </style>
+</head>
+<body>
+  <label>Add-on server
+    <input type="text" data-pref-key="server" placeholder="http://192.168.0.31:7010" />
+    <small>Your FlixStream add-on. Needs your home network or Tailscale.</small>
+  </label>
+  <label>Username <input type="text" data-pref-key="username" /></label>
+  <label>Password <input type="password" data-pref-key="password" /></label>
+</body>
+</html>

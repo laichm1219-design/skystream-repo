@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; padding: 10px; font: 13px -apple-system, BlinkMacSystemFont, sans-serif; color: #eee; }
+    input { width: 100%; box-sizing: border-box; padding: 6px 8px; border-radius: 6px; border: 1px solid #555; background: rgba(255,255,255,.08); color: inherit; font: inherit; }
+    #status { margin: 8px 2px; opacity: .7; }
+    button { all: unset; cursor: pointer; display: flex; gap: 8px; align-items: center; width: 100%; box-sizing: border-box; padding: 5px; border-radius: 6px; }
+    button:hover, button:focus-visible { background: rgba(255,255,255,.12); }
+    img { width: 40px; height: 60px; object-fit: cover; border-radius: 4px; background: #333; flex: none; }
+    .meta { opacity: .6; font-size: 11px; }
+    h3 { margin: 12px 2px 4px; font-size: 12px; opacity: .8; }
+    #back { margin-bottom: 6px; opacity: .8; }
+  </style>
+</head>
+<body>
+  <input id="q" type="search" placeholder="Search movies and shows" aria-label="Search movies and shows" autofocus />
+  <div id="status" role="status"></div>
+  <div id="list"></div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let reqId = 0, timer, lastResults = [];
+
+    function el(tag, props, ...kids) {
+      const n = Object.assign(document.createElement(tag), props);
+      n.append(...kids.filter(Boolean));
+      return n;
+    }
+    const status = (t) => { $("status").textContent = t; };
+
+    function row(r) {
+      const b = el("button", { title: r.name },
+        el("img", { src: r.poster || "", alt: "" }),
+        el("div", {}, el("div", { textContent: r.name }), el("div", { className: "meta", textContent: (r.type === "tv" ? "Series" : "Movie") + (r.year ? " · " + r.year : "") })));
+      b.onclick = () => r.type === "tv" ? openShow(r) : iina.postMessage("play", { kind: "movie", id: r.id, title: r.name });
+      return b;
+    }
+
+    function showResults() {
+      $("list").replaceChildren(...lastResults.map(row));
+      status(lastResults.length ? "" : "Nothing found.");
+    }
+
+    function openShow(show) {
+      status("Loading episodes…");
+      $("list").replaceChildren();
+      iina.postMessage("seasons", { id: ++reqId, show: show.id });
+      openShow.current = show;
+    }
+
+    $("q").addEventListener("input", () => {
+      clearTimeout(timer);
+      const q = $("q").value.trim();
+      if (!q) { $("list").replaceChildren(); status(""); return; }
+      timer = setTimeout(() => { status("Searching…"); iina.postMessage("search", { id: ++reqId, query: q }); }, 350);
+    });
+
+    iina.onMessage("search", ({ id, data, error }) => {
+      if (id !== reqId) return;
+      if (error) return status(error);
+      lastResults = data || [];
+      showResults();
+    });
+
+    iina.onMessage("seasons", ({ id, data, error }) => {
+      if (id !== reqId) return;
+      if (error) return status(error);
+      const show = openShow.current;
+      const back = el("button", { id: "back", textContent: "‹ Back to results" });
+      back.onclick = () => { reqId++; showResults(); };
+      const parts = [back, el("h3", { textContent: show.name })];
+      for (const s of data) {
+        parts.push(el("h3", { textContent: "Season " + s.season }));
+        for (const e of s.episodes) {
+          const b = el("button", { textContent: "E" + e.num + " · " + e.title });
+          b.onclick = () => iina.postMessage("play", { kind: "series", id: e.id, title: show.name + " S" + s.season + "E" + e.num });
+          parts.push(b);
+        }
+      }
+      $("list").replaceChildren(...parts);
+      status(data.length ? "" : "No episodes found.");
+    });
+  </script>
+</body>
+</html>
