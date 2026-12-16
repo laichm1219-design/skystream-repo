@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <style>
     :root { color-scheme: light dark; }
+    html { background: #1c1d20; }
     body { margin: 0; padding: 10px; font: 13px -apple-system, BlinkMacSystemFont, sans-serif; color: #eee; }
     input { width: 100%; box-sizing: border-box; padding: 6px 8px; border-radius: 6px; border: 1px solid #555; background: rgba(255,255,255,.08); color: inherit; font: inherit; }
     #status { margin: 8px 2px; opacity: .7; }
@@ -41,6 +42,7 @@
     }
 
     iina.onMessage("config", (c) => { cfg = c; });
+    iina.onMessage("status", ({ text }) => status(text));
     iina.postMessage("config", {});
 
     function el(tag, props, ...kids) {

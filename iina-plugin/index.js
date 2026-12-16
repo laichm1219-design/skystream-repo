@@ -1,4 +1,4 @@
-// FlixStream for IINA: the sidebar searches the add-on; this file hands it the settings and opens streams.
+// FlixStream for IINA, per player window: the sidebar. The standalone window lives in global.js.
 const { core, sidebar, event, preferences, menu, console } = iina;
 
 const cfg = () => ({
@@ -16,8 +16,8 @@ function setup() {
   // The add-on redirects these links to the actual stream; mpv follows the redirect.
   sidebar.onMessage("play", ({ kind, id, title }) => {
     const { server, user, pass } = cfg();
-    core.osd("Finding a stream for " + title + "…");
     core.open(`${server}/${kind === "movie" ? "movie" : "series"}/${user}/${pass}/${id}.m3u8`);
+    core.osd("Finding a stream for " + title + "…");
   });
 }
 event.on("iina.window-loaded", setup);
@@ -25,5 +25,5 @@ event.on("iina.window-loaded", setup);
 // yet loadFile throws, and the event above does the setup instead.
 try { setup(); } catch (e) {}
 
-menu.addItem(menu.item("Show FlixStream", () => sidebar.show()));
+menu.addItem(menu.item("Show FlixStream Sidebar", () => sidebar.show()));
 console.log("FlixStream plugin loaded");

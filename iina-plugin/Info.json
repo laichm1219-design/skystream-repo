@@ -1,17 +1,22 @@
 {
   "name": "FlixStream",
   "identifier": "com.laichm1219design.flixstream",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "ghRepo": "laichm1219-design/skystream-repo",
-  "ghVersion": 2,
+  "ghVersion": 3,
   "description": "Search movies and shows on your FlixStream add-on and play them in IINA.",
   "author": {
     "name": "laichm1219-design",
     "url": "https://github.com/laichm1219-design/skystream-repo"
   },
   "entry": "index.js",
+  "globalEntry": "global.js",
   "permissions": [
-    "show-osd"
+    "show-osd",
+    "network-request"
+  ],
+  "allowedDomains": [
+    "*"
   ],
   "sidebarTab": {
     "name": "FlixStream"
