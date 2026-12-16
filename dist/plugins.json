@@ -1,44 +1,8 @@
 [
   {
-    "packageName": "com.laichm1219design.skystreamrepo.cinejoypk",
-    "name": "Cinejoy",
-    "version": 2,
-    "baseUrl": "https://cinejoy.pk",
-    "description": "Cinejoy (cinejoy.pk)",
-    "authors": [
-      "laichm1219-design"
-    ],
-    "languages": [
-      "en"
-    ],
-    "categories": [
-      "Movie",
-      "TvSeries"
-    ],
-    "url": "https://raw.githubusercontent.com/laichm1219-design/skystream-repo/main/dist/com.laichm1219design.skystreamrepo.cinejoypk.sky"
-  },
-  {
-    "packageName": "com.laichm1219design.skystreamrepo.flicx",
-    "name": "Fli",
-    "version": 2,
-    "baseUrl": "https://fli.cx",
-    "description": "Fli (fli.cx)",
-    "authors": [
-      "laichm1219-design"
-    ],
-    "languages": [
-      "en"
-    ],
-    "categories": [
-      "Movie",
-      "TvSeries"
-    ],
-    "url": "https://raw.githubusercontent.com/laichm1219-design/skystream-repo/main/dist/com.laichm1219design.skystreamrepo.flicx.sky"
-  },
-  {
     "packageName": "com.laichm1219design.skystreamrepo.githubcom",
     "name": "Github",
-    "version": 2,
+    "version": 1,
     "baseUrl": "https://github.com",
     "description": "Github (github.com)",
     "authors": [
@@ -52,23 +16,5 @@
       "TvSeries"
     ],
     "url": "https://raw.githubusercontent.com/laichm1219-design/skystream-repo/main/dist/com.laichm1219design.skystreamrepo.githubcom.sky"
-  },
-  {
-    "packageName": "com.laichm1219design.skystreamrepo.rawgithubusercontentcom",
-    "name": "Raw",
-    "version": 1,
-    "baseUrl": "https://raw.githubusercontent.com",
-    "description": "Raw (raw.githubusercontent.com)",
-    "authors": [
-      "laichm1219-design"
-    ],
-    "languages": [
-      "en"
-    ],
-    "categories": [
-      "Movie",
-      "TvSeries"
-    ],
-    "url": "https://raw.githubusercontent.com/laichm1219-design/skystream-repo/main/dist/com.laichm1219design.skystreamrepo.rawgithubusercontentcom.sky"
   }
 ]
